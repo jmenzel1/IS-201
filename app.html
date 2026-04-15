@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Quiz App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      background-color: #f3f3f3;
+      color: #212529;
+    }
+
+    .header {
+      background-color: #212529;
+      color: #ffc800;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .header a:hover {
+      color: #ffc800;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h1, h2 {
+      margin-top: 0;
+    }
+
+    .question {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .answer-btn {
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background-color: #212529;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .answer-btn:hover {
+      background-color: #ffc800;
+      color: #212529;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    #next-btn, #restart-btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ffc800;
+      color: #212529;
+      font-weight: bold;
+      cursor: pointer;
+      display: none;
+    }
+
+    #next-btn:hover, #restart-btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Finance Quiz App</h1>
+    <a href="scratch.html">Back to Scratch Page</a>
+  </div>
+
+  <div class="container">
+    <h2>Test Your Finance Knowledge</h2>
+    <div id="quiz">
+      <div class="question" id="question">Question text</div>
+      <div id="answers"></div>
+      <div id="result"></div>
+      <button id="next-btn">Next Question</button>
+      <button id="restart-btn">Restart Quiz</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "What does ROI stand for?",
+        answers: ["Rate of Interest", "Return on Investment", "Revenue on Income", "Ratio of Investment"],
+        correct: 1
+      },
+      {
+        question: "Which financial statement shows a company's revenues and expenses?",
+        answers: ["Balance Sheet", "Cash Flow Statement", "Income Statement", "Equity Statement"],
+        correct: 2
+      },
+      {
+        question: "What is diversification in investing?",
+        answers: ["Putting all money into one stock", "Spreading investments across different assets", "Only buying bonds", "Avoiding all risk"],
+        correct: 1
+      },
+      {
+        question: "What does GDP stand for?",
+        answers: ["Gross Domestic Product", "General Debt Policy", "Global Development Plan", "Gross Dividend Payment"],
+        correct: 0
+      },
+      {
+        question: "Which of the following is typically considered the most liquid asset?",
+        answers: ["Real Estate", "Inventory", "Cash", "Equipment"],
+        correct: 2
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const resultEl = document.getElementById("result");
+    const nextBtn = document.getElementById("next-btn");
+    const restartBtn = document.getElementById("restart-btn");
+
+    function showQuestion() {
+      resultEl.textContent = "";
+      nextBtn.style.display = "none";
+      answersEl.innerHTML = "";
+
+      const q = questions[currentQuestion];
+      questionEl.textContent = q.question;
+
+      q.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.textContent = answer;
+        button.classList.add("answer-btn");
+        button.onclick = () => checkAnswer(index);
+        answersEl.appendChild(button);
+      });
+    }
+
+    function checkAnswer(selected) {
+      const q = questions[currentQuestion];
+      const buttons = document.querySelectorAll(".answer-btn");
+
+      buttons.forEach((btn, index) => {
+        btn.disabled = true;
+        if (index === q.correct) {
+          btn.style.backgroundColor = "#198754";
+        } else if (index === selected) {
+          btn.style.backgroundColor = "#dc3545";
+        }
+      });
+
+      if (selected === q.correct) {
+        score++;
+        resultEl.textContent = "Correct!";
+      } else {
+        resultEl.textContent = "Incorrect.";
+      }
+
+      nextBtn.style.display = "inline-block";
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        showScore();
+      }
+    });
+
+    function showScore() {
+      questionEl.textContent = `You scored ${score} out of ${questions.length}!`;
+      answersEl.innerHTML = "";
+      resultEl.textContent = "Nice work testing your finance knowledge.";
+      nextBtn.style.display = "none";
+      restartBtn.style.display = "inline-block";
+    }
+
+    restartBtn.addEventListener("click", () => {
+      currentQuestion = 0;
+      score = 0;
+      restartBtn.style.display = "none";
+      showQuestion();
+    });
+
+    showQuestion();
+  </script>
+
+</body>
+</html>
